@@ -655,6 +655,17 @@ ui <- navbarPage(
       ),
 
       hr(),
+      h3("Licencia"),
+      
+      p(
+        paste(
+          "This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+        )
+      ),
+
+      hr(),
+	  
+	  
 
       h3("Proyecto / Project"),
 

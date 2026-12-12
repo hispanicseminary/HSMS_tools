@@ -1,4 +1,4 @@
-# HSMS Transcription Comparator / Analizador CER-WER (`cer_wer.R`)
+# HSMS CER-WER Analyzer / Analizador CER-WER (`cer_wer.R`)
 
 *Read this in [English](#english) | Leer en [Español](#español)*
 
@@ -7,7 +7,7 @@
 <a name="english"></a>
 ## English
 
-**HSMS Transcription Comparator / HSMS analizador CER-WER** (v1.0.0) is a Shiny web application designed to compare AI-assisted transcriptions against a reference text (*Ground Truth*), highlighting character-by-character differences and computing standard transcription evaluation metrics (**CER** and **WER**).
+**HSMS CER-WER Analyzer / Analizador CER-WER** (v1.0.0) is a Shiny web application designed to compare AI-assisted transcriptions against a reference text (*Ground Truth*), highlighting character-by-character differences and computing standard transcription evaluation metrics (**CER** and **WER**).
 
 ### 1. Authors and Contributors
 
@@ -57,7 +57,7 @@ Internally, the application combines an R server-side statistical engine with a 
 
 ### 3. License
 
-This application is licensed under **[missing information]**.
+This application is licensed under under a **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**.
 
 ---
 ---
@@ -65,7 +65,7 @@ This application is licensed under **[missing information]**.
 <a name="español"></a>
 ## Español
 
-**HSMS Transcription Comparator / HSMS analizador CER-WER** (v1.0.0) es una aplicación web desarrollada con Shiny para comparar transcripciones generadas con ayuda de Inteligencia Artificial frente a un texto de referencia (*Ground Truth*), resaltando las diferencias carácter por carácter y calculando métricas estándar de evaluación (**CER** y **WER**).
+**HSMS CER-WER Analyzer / Analizador CER-WER** (v1.0.0) es una aplicación web desarrollada con Shiny para comparar transcripciones generadas con ayuda de Inteligencia Artificial frente a un texto de referencia (*Ground Truth*), resaltando las diferencias carácter por carácter y calculando métricas estándar de evaluación (**CER** y **WER**).
 
 ### 1. Personas que han participado en el desarrollo
 
@@ -115,4 +115,4 @@ Internamente, la aplicación combina un motor estadístico en el servidor R con 
 
 ### 3. Licencia
 
-La aplicación tiene una licencia **[falta información]**.
+Esta aplicación se distribuye bajo una licencia **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**

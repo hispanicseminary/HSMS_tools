@@ -55,7 +55,7 @@ The application accepts a plain-text file encoded in **UTF-8** (`.txt`) and proc
 
 ### 3. License
 
-This application is licensed under **[missing information]**.
+This application is licensed under under a **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**.
 
 ---
 ---
@@ -111,4 +111,4 @@ La aplicación recibe como entrada un fichero de texto plano codificado en **UTF
 
 ### 3. Licencia
 
-La aplicación tiene una licencia **[falta información]**.
+Esta aplicación se distribuye bajo una licencia **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)**

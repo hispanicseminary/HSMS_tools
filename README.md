@@ -15,8 +15,8 @@ This repository hosts a suite of five **Shiny** web applications developed in **
 | Application | Main Script(s) | Version | Purpose | License |
 | :--- | :--- | :---: | :--- | :--- |
 | **[1. IIIF Manifest Downloader](#1-iiif-manifest-downloader-en)** | `iiifdownloader.R` | `1.3.0` | Inspects IIIF manifests (v1/v2/v3) and downloads manuscript images at maximum resolution as a ZIP archive or compiled PDF. | CC BY-NC-SA 4.0 |
-| **[2. HSMS Transcription Comparator (CER-WER)](#2-hsms-transcription-comparator-en)** | `cer_wer.R` | `1.0.0` | Compares AI/HTR transcriptions against a Ground Truth reference, highlighting character-level diffs and computing CER and WER. | [missing information] |
-| **[3. HSMS Text Processor (HTR to HSMS)](#3-hsms-text-processor-en)** | `HTR_to_HSMS.R` | `0.1.0` | Converts raw HTR plain-text output into HSMS paleographic transcription conventions via 83 sequential regex rules. | [missing information] |
+| **[2. HSMS CER-WER Analyzer](#2-hsms-transcription-comparator-en)** | `cer_wer.R` | `1.0.0` | Compares AI/HTR transcriptions against a Ground Truth reference, highlighting character-level diffs and computing CER and WER. | CC BY-NC-SA 4.0 |
+| **[3. HSMS Text Processor (HTR to HSMS)](#3-hsms-text-processor-en)** | `HTR_to_HSMS.R` | `0.1.0` | Converts raw HTR plain-text output into HSMS paleographic transcription conventions via 83 sequential regex rules. | CC BY-NC-SA 4.0 |
 | **[4. HSMS Proofer](#4-hsms-proofer-en)** | `proofer_app.R` *(+ 5 modules)* | `0.1.0` | Validates HSMS transcriptions for technical, structural, paleographic, and editorial compliance without altering the text. | MIT License |
 | **[5. HSMS Dictionary Auditor](#5-hsms-dictionary-auditor-en)** | `auditor_diccionario.R` | `2.6.0` | Audits lexicographical and EAGLES morphosyntactic (PoS) dictionary files across four specialized validation modules. | CC BY-NC-SA 4.0 |
 
@@ -46,7 +46,7 @@ The five applications cover the complete digital philology workflow—from manus
 * **Required R packages:** `shiny`, `bslib`, `jsonlite`, `httr2`, `zip`, `magick`, `rstudioapi`.
 
 <a name="2-hsms-transcription-comparator-en"></a>
-#### 2. HSMS Transcription Comparator / CER-WER Analyzer (`cer_wer.R`)
+#### 2. HSMS CER-WER Analyzer (`cer_wer.R`)
 * **Functioning:** Compares a reference text (*Ground Truth*, A) against an AI-generated transcription (*Hypothesis*, B). On the R server, it computes exact **Character Error Rate (CER)**, **Word Error Rate (WER)**, character accuracy, and Levenshtein edit operations (substitutions, insertions, deletions) via `utils::adist`. In the browser, a custom JavaScript engine aligns lines using Longest Common Subsequence (LCS) and highlights character-level insertions (`<ins>`) and deletions (`<del>`) in side-by-side or unified views, exporting a standalone **HTML** report.
 * **Required R packages:** `shiny`, `bslib`.
 
@@ -83,9 +83,9 @@ The five applications cover the complete digital philology workflow—from manus
 Each application in this repository is governed by its respective license:
 
 * **`iiifdownloader.R` (IIIF Manifest Downloader):** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (**CC BY-NC-SA 4.0**).
-* **`cer_wer.R` (HSMS Transcription Comparator):** **[missing information]**.
-* **`HTR_to_HSMS.R` (HSMS Text Processor):** **[missing information]**.
-* **`HSMS Proofer` (`proofer_app.R` and modules):** **MIT License**.
+* **`cer_wer.R` (HSMS Transcription Comparator):** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (**CC BY-NC-SA 4.0**).
+* **`HTR_to_HSMS.R` (HSMS Text Processor):** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (**CC BY-NC-SA 4.0**).
+* **`HSMS Proofer` (proofer_app.R and modules):** **MIT License**.
 * **`auditor_diccionario.R` (HSMS Dictionary Auditor):** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (**CC BY-NC-SA 4.0**).
 
 ---
@@ -107,8 +107,8 @@ Este repositorio reúne un conjunto de cinco aplicaciones web desarrolladas con 
 | Aplicación | Fichero(s) principal(es) | Versión | Finalidad | Licencia |
 | :--- | :--- | :---: | :--- | :--- |
 | **[1. Descargador manifiestos IIIF](#1-iiif-manifest-downloader-es)** | `iiifdownloader.R` | `1.3.0` | Inspecciona manifiestos IIIF (v1/v2/v3) y descarga las imágenes en máxima resolución en formato ZIP o PDF. | CC BY-NC-SA 4.0 |
-| **[2. Comparador de transcripciones (CER-WER)](#2-hsms-transcription-comparator-es)** | `cer_wer.R` | `1.0.0` | Compara transcripciones generadas con IA/HTR frente a un texto de referencia (*Ground Truth*) y calcula CER y WER. | [falta información] |
-| **[3. Procesador de textos (HTR to HSMS)](#3-hsms-text-processor-es)** | `HTR_to_HSMS.R` | `0.1.0` | Convierte textos procedentes de HTR al sistema de transcripción paleográfica del HSMS mediante 83 reglas secuenciales. | [falta información] |
+| **[2. Analizador CER-WER](#2-hsms-transcription-comparator-es)** | `cer_wer.R` | `1.0.0` | Compara transcripciones generadas con IA/HTR frente a un texto de referencia (*Ground Truth*) y calcula CER y WER. | CC BY-NC-SA 4.0 |
+| **[3. Procesador de textos (HTR to HSMS)](#3-hsms-text-processor-es)** | `HTR_to_HSMS.R` | `0.1.0` | Convierte textos procedentes de HTR al sistema de transcripción paleográfica del HSMS mediante 83 reglas secuenciales. | CC BY-NC-SA 4.0 |
 | **[4. HSMS Proofer](#4-hsms-proofer-es)** | `proofer_app.R` *(+ 5 módulos)* | `0.1.0` | Valida aspectos técnicos, estructurales, paleográficos y editoriales de transcripciones HSMS sin modificar el texto. | Licencia MIT |
 | **[5. Auditor de diccionarios HSMS](#5-hsms-dictionary-auditor-es)** | `auditor_diccionario.R` | `2.6.0` | Audita diccionarios lexicográficos y etiquetas morfosintácticas EAGLES (PoS) mediante cuatro módulos especializados. | CC BY-NC-SA 4.0 |
 
@@ -138,7 +138,7 @@ Las cinco herramientas cubren de principio a fin el flujo de trabajo filológico
 * **Paquetes necesarios:** `shiny`, `bslib`, `jsonlite`, `httr2`, `zip`, `magick`, `rstudioapi`.
 
 <a name="2-hsms-transcription-comparator-es"></a>
-#### 2. Comparador de transcripciones / Analizador CER-WER (`cer_wer.R`)
+#### 2. Analizador CER-WER (`cer_wer.R`)
 * **Funcionamiento:** Compara un texto de referencia (*Ground Truth*, A) con una transcripción generada mediante IA (*Hypothesis*, B). En el servidor R calcula mediante `utils::adist` la distancia de edición de Levenshtein (desglosada en sustituciones, inserciones y borrados), el **CER (*Character Error Rate*)**, el **WER (*Word Error Rate*)** y el porcentaje de precisión. En el navegador, un motor JavaScript alinea las líneas mediante el algoritmo LCS (*Longest Common Subsequence*) y resalta carácter por carácter las diferencias en vista lado a lado o unificada, permitiendo exportar un informe **HTML** autónomo.
 * **Paquetes necesarios:** `shiny`, `bslib`.
 
@@ -175,7 +175,7 @@ Las cinco herramientas cubren de principio a fin el flujo de trabajo filológico
 Cada aplicación incluida en este repositorio se distribuye bajo su correspondiente licencia:
 
 * **`iiifdownloader.R` (Descargador manifiestos IIIF):** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (**CC BY-NC-SA 4.0**).
-* **`cer_wer.R` (HSMS Transcription Comparator):** **[falta información]**.
-* **`HTR_to_HSMS.R` (HSMS Text Processor):** **[falta información]**.
-* **`HSMS Proofer` (`proofer_app.R` y módulos):** **Licencia MIT (MIT License)**.
+* **`cer_wer.R` (HSMS Transcription Comparator):** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (**CC BY-NC-SA 4.0**).
+* **`HTR_to_HSMS.R` (HSMS Text Processor):** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (**CC BY-NC-SA 4.0**).
+* **`HSMS Proofer` (proofer_app.R y módulos):** **Licencia MIT (MIT License)**.
 * **`auditor_diccionario.R` (HSMS Dictionary Auditor):** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (**CC BY-NC-SA 4.0**).

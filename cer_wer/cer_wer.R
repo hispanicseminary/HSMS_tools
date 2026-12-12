@@ -564,6 +564,12 @@ ui <- shiny::navbarPage(
         )
       ),
       shiny::hr(),
+      shiny::h3("Licencia / License"),
+      shiny::p(
+        "This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License."
+      ),
+
+      shiny::hr(),
       shiny::h3("Proyecto / Project"),
       shiny::p(
         shiny::tags$a(
