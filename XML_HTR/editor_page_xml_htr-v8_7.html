@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Editor PAGE-XML HTR Offline (v8.6)</title>
+<title>Editor PAGE-XML HTR Offline (v8.7)</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
 
@@ -22,10 +22,11 @@
     --success-hover: #7FAE3B;
     --warning: #F47C3C;
     --danger: #D9534F;
+    --danger-hover: #C9302C;
     --accent: #E8F0F7;
     --key-bg: #F8F5F0;
     --key-hover: #E6E0D6;
-    --editor-font: 'Courier New', 'Liberation Mono', 'Consolas', monospace;
+    --editor-font: 'Consolas', 'Liberation Mono', 'Courier New', monospace;
     --editor-size: 22px;
   }
 
@@ -143,6 +144,15 @@
   }
   button.folder-btn:hover, button.success-btn:hover {
     background: var(--success-hover);
+  }
+
+  button.danger-btn {
+    background: var(--danger);
+    border-color: #b52b27;
+    color: #FFFFFF;
+  }
+  button.danger-btn:hover {
+    background: var(--danger-hover);
   }
 
   button.active-toggle {
@@ -280,15 +290,36 @@
     box-shadow: 0 0 0 2px rgba(50, 93, 136, 0.2);
   }
   .search-count {
-    font-size: 12px;
-    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
     color: var(--muted);
-    min-width: 85px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 9px;
+    min-width: 98px;
     text-align: center;
     font-variant-numeric: tabular-nums;
   }
+  .search-count.has-matches {
+    background: var(--accent);
+    border-color: #B8D0E8;
+    color: var(--primary);
+  }
+  .search-count.no-matches {
+    background: #FCF8E3;
+    border-color: var(--warning);
+    color: #8A4519;
+  }
   .search-count.error {
-    color: var(--danger);
+    background: #F9EAE9;
+    border-color: var(--danger);
+    color: #A9302C;
     font-weight: 700;
   }
 
@@ -740,18 +771,33 @@
     cursor: pointer;
   }
 
+  /* Pastilla Sandstone de mensajes de estado */
   .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: 4px;
+    background: #EEF6E2;
+    border: 1px solid #BDD991;
     font-weight: 700;
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    color: #5B8324;
+    color: #4F731E;
   }
   .status-pill.dirty {
-    color: #C95B27;
+    background: #FCF8E3;
+    border-color: var(--warning);
+    color: #8A4519;
+  }
+  .status-pill.error {
+    background: #F9EAE9;
+    border-color: var(--danger);
+    color: #A9302C;
   }
 
-  /* Modales Sandstone (Mover línea, Guardar archivo, Acerca de) */
+  /* Modales Sandstone (Mover línea, Guardar archivo, Mensajes, Acerca de) */
   .modal-backdrop {
     display: none;
     position: fixed;
@@ -825,6 +871,46 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  /* Bloques de aviso/mensaje Sandstone dentro de modales */
+  .modal-callout {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: var(--text);
+  }
+  .modal-callout.info {
+    background: var(--accent);
+    border-color: #B8D0E8;
+    border-left-color: var(--primary);
+    color: var(--text);
+  }
+  .modal-callout.warning {
+    background: #FCF8E3;
+    border-color: #F2D7B6;
+    border-left-color: var(--warning);
+    color: #5C3213;
+  }
+  .modal-callout.danger {
+    background: #F9EAE9;
+    border-color: #EAB6B4;
+    border-left-color: var(--danger);
+    color: #6E201E;
+  }
+  .modal-callout.success {
+    background: #EEF6E2;
+    border-color: #BDD991;
+    border-left-color: var(--success);
+    color: #385314;
+  }
+  .modal-message-text {
+    white-space: pre-line;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
   .modal-field {
     display: flex;
     flex-direction: column;
@@ -931,7 +1017,7 @@
       <input type="file" id="jsonKeyInput" accept=".json">
     </label>
     <select id="fontSelect" title="Tipografía del editor">
-      <option value="'Courier New', 'Liberation Mono', monospace">Courier New (Mono/Serifa)</option>
+      <option value="'Consolas', 'Liberation Mono', 'Courier New', monospace">Consolas (Mono/Serifa)</option>
       <option value="'Georgia', 'Times New Roman', serif">Georgia (Serifa clara)</option>
       <option value="'Times New Roman', serif">Times New Roman (Serifa)</option>
       <option value="'Palatino Linotype', 'Book Antiqua', serif">Palatino (Serifa)</option>
@@ -1148,11 +1234,31 @@
   </div>
 </div>
 
+<!-- Modal Sandstone para mensajes, avisos y confirmaciones -->
+<div id="messageModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="messageModalTitle">
+  <div class="modal-card" style="max-width:470px;">
+    <div class="modal-header">
+      <h3 id="messageModalTitle" class="modal-title">Aviso</h3>
+      <button type="button" id="btnCloseMessageModal" title="Cerrar (Esc)">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="messageModalCallout" class="modal-callout">
+        <div id="messageModalText" class="modal-message-text"></div>
+      </div>
+      <div id="messageModalDetail" class="modal-preview" style="display:none;"></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" id="btnCancelMessageModal">Cancelar</button>
+      <button type="button" id="btnConfirmMessageModal" class="primary">Aceptar</button>
+    </div>
+  </div>
+</div>
+
 <!-- Modal Acerca de -->
 <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
   <div class="modal-card modal-wide">
     <div class="modal-header">
-      <h3 id="aboutModalTitle" class="modal-title">Acerca de Editor PAGE-XML HTR (v8.6)</h3>
+      <h3 id="aboutModalTitle" class="modal-title">Acerca de Editor PAGE-XML HTR (v8.7)</h3>
       <button type="button" id="btnCloseAboutModal" title="Cerrar (Esc)">✕</button>
     </div>
     <div class="about-tabs">
@@ -1202,7 +1308,7 @@
    Edita estos campos con los datos definitivos del proyecto.
    ========================================================= */
 const ABOUT_INFO = {
-  appTitle: 'Editor PAGE-XML HTR Offline — Entorno de revisión paleográfica (v8.6)',
+  appTitle: 'Editor PAGE-XML HTR Offline — Entorno de revisión paleográfica (v8.7)',
   authors: 'José Manuel Fradejas Rueda (Universidad de Valladolid)\nFrancisco Gago Jover (College of the Holy Cross)',
   project: 'Old Spanish Textual Archive',
   license: 'Creative Commons BY-NC-SA 4.0',
@@ -1231,6 +1337,10 @@ let dragSourceIdx = null;
 // Estado del modal de nombre de archivo
 let filenameModalResolver = null;
 let filenameModalExt = '.txt';
+
+// Estado del modal Sandstone de mensajes/confirmaciones
+let messageModalResolver = null;
+let messageModalPrevFocus = null;
 
 // Estado de cámara del visor interactivo (Zoom + Pan sobre el folio completo)
 let viewScale = 1;
@@ -1265,7 +1375,7 @@ const DEFAULT_KEY_ROWS = [
   },
   {
     label: "Signos",
-    keys: ["≺", "≻", "＜", "＞", "¶", "($", "[ ]", "( )", "<>", " ⇒}"]
+    keys: ["≺", "≻", "＜", "＞", "¶", "%2", "%3", "($", "( )", "[ ]", "＜＞", "(^", "(^2#", "[^", "[^2#", " +}", " ⇒}"]
   },
   {
     label: "Abrev. 1-2",
@@ -1387,6 +1497,16 @@ const btnCloseFilenameModal = document.getElementById('btnCloseFilenameModal');
 const btnCancelDownload = document.getElementById('btnCancelDownload');
 const btnConfirmDownload = document.getElementById('btnConfirmDownload');
 
+// Modal Sandstone de mensajes y confirmaciones
+const messageModal = document.getElementById('messageModal');
+const messageModalTitle = document.getElementById('messageModalTitle');
+const messageModalCallout = document.getElementById('messageModalCallout');
+const messageModalText = document.getElementById('messageModalText');
+const messageModalDetail = document.getElementById('messageModalDetail');
+const btnCloseMessageModal = document.getElementById('btnCloseMessageModal');
+const btnCancelMessageModal = document.getElementById('btnCancelMessageModal');
+const btnConfirmMessageModal = document.getElementById('btnConfirmMessageModal');
+
 // Modal Acerca de
 const btnAbout = document.getElementById('btnAbout');
 const aboutModal = document.getElementById('aboutModal');
@@ -1432,6 +1552,106 @@ aboutTabHelp.addEventListener('click', () => {
   aboutPanelHelp.style.display = 'block';
 });
 
+/* =========================================================
+   MODAL SANDSTONE PARA MENSAJES, AVISOS Y CONFIRMACIONES
+   ========================================================= */
+
+function closeMessageModal(resultValue = false) {
+  if (!messageModal.classList.contains('open')) return;
+  messageModal.classList.remove('open');
+  const resolver = messageModalResolver;
+  const prevFocus = messageModalPrevFocus;
+  messageModalResolver = null;
+  messageModalPrevFocus = null;
+
+  if (prevFocus && typeof prevFocus.focus === 'function' && !prevFocus.disabled && document.contains(prevFocus)) {
+    prevFocus.focus();
+  } else if (!lineInput.disabled) {
+    lineInput.focus();
+  }
+
+  if (resolver) resolver(resultValue);
+}
+
+function openMessageModal({
+  title = 'Aviso',
+  message = '',
+  detail = '',
+  variant = 'info',
+  isConfirm = false,
+  confirmText = 'Aceptar',
+  cancelText = 'Cancelar',
+  confirmBtnClass = 'primary'
+} = {}) {
+  if (messageModalResolver) {
+    const prevResolver = messageModalResolver;
+    messageModalResolver = null;
+    prevResolver(false);
+  }
+
+  return new Promise((resolve) => {
+    messageModalResolver = resolve;
+    messageModalPrevFocus = document.activeElement;
+
+    messageModalTitle.textContent = title;
+    messageModalText.textContent = message;
+    messageModalCallout.className = 'modal-callout' + (variant ? ` ${variant}` : '');
+
+    if (detail) {
+      messageModalDetail.textContent = detail;
+      messageModalDetail.title = detail;
+      messageModalDetail.style.display = 'block';
+    } else {
+      messageModalDetail.textContent = '';
+      messageModalDetail.removeAttribute('title');
+      messageModalDetail.style.display = 'none';
+    }
+
+    btnCancelMessageModal.textContent = cancelText;
+    btnCancelMessageModal.style.display = isConfirm ? 'inline-flex' : 'none';
+
+    btnConfirmMessageModal.textContent = confirmText;
+    btnConfirmMessageModal.className = confirmBtnClass || 'primary';
+
+    messageModal.classList.add('open');
+    requestAnimationFrame(() => {
+      btnConfirmMessageModal.focus();
+    });
+  });
+}
+
+function showAlert(message, options = {}) {
+  return openMessageModal({
+    title: options.title || 'Aviso',
+    message,
+    detail: options.detail || '',
+    variant: options.variant || 'info',
+    isConfirm: false,
+    confirmText: options.confirmText || 'Aceptar',
+    confirmBtnClass: options.confirmBtnClass || 'primary'
+  });
+}
+
+function showConfirm(message, options = {}) {
+  return openMessageModal({
+    title: options.title || 'Confirmar acción',
+    message,
+    detail: options.detail || '',
+    variant: options.variant || 'warning',
+    isConfirm: true,
+    confirmText: options.confirmText || 'Aceptar',
+    cancelText: options.cancelText || 'Cancelar',
+    confirmBtnClass: options.confirmBtnClass || 'primary'
+  });
+}
+
+btnConfirmMessageModal.addEventListener('click', () => closeMessageModal(true));
+btnCancelMessageModal.addEventListener('click', () => closeMessageModal(false));
+btnCloseMessageModal.addEventListener('click', () => closeMessageModal(false));
+messageModal.addEventListener('click', (e) => {
+  if (e.target === messageModal) closeMessageModal(false);
+});
+
 // Pantalla completa (Fullscreen API)
 function updateFullscreenButton() {
   const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
@@ -1457,7 +1677,7 @@ async function toggleFullscreen() {
       }
     }
   } catch (err) {
-    setStatus(`Pantalla completa no disponible: ${err.message}`, true);
+    setStatus(`Pantalla completa no disponible: ${err.message}`, true, true);
   }
 }
 
@@ -1467,6 +1687,7 @@ document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
 
 function isAnyModalOpen() {
   return (
+    messageModal.classList.contains('open') ||
     aboutModal.classList.contains('open') ||
     filenameModal.classList.contains('open') ||
     moveModal.classList.contains('open')
@@ -1494,9 +1715,9 @@ lineInput.addEventListener('focus', () => setActiveTarget(lineInput));
 searchInput.addEventListener('focus', () => setActiveTarget(searchInput));
 replaceInput.addEventListener('focus', () => setActiveTarget(replaceInput));
 
-function setStatus(msg, isDirty = false) {
+function setStatus(msg, isDirty = false, isError = false) {
   saveStatus.textContent = msg;
-  saveStatus.className = 'status-pill' + (isDirty ? ' dirty' : '');
+  saveStatus.className = 'status-pill' + (isError ? ' error' : (isDirty ? ' dirty' : ''));
 }
 
 // Pestañas laterales: Folios / Líneas
@@ -1617,9 +1838,21 @@ jsonKeyInput.addEventListener('change', async (e) => {
       keyboardNameEl.textContent = `Teclado virtual: ${file.name} (${extracted.length} teclas)`;
       renderKeyboard();
       setStatus(`Teclado ${file.name} cargado`);
+    } else {
+      await showAlert('El archivo JSON seleccionado no contiene teclas válidas.', {
+        title: 'Teclado JSON vacío',
+        detail: file.name,
+        variant: 'warning'
+      });
     }
   } catch (err) {
-    alert('Error al leer el JSON del teclado: ' + err.message);
+    await showAlert('Error al leer el JSON del teclado: ' + err.message, {
+      title: 'Error en teclado JSON',
+      detail: file.name,
+      variant: 'danger'
+    });
+  } finally {
+    jsonKeyInput.value = '';
   }
 });
 
@@ -1773,7 +2006,13 @@ function finalizeLoad() {
 // Opción 1: Abrir carpeta con auto-guardado en disco (File System Access API)
 btnOpenFolder.addEventListener('click', async () => {
   if (!window.showDirectoryPicker) {
-    alert('Tu navegador actual (probablemente Safari o Firefox) no permite auto-guardar en carpetas. Usa el botón "Cargar archivos" y luego "XML". Para auto-guardado directo usa Chrome o Edge.');
+    await showAlert(
+      'Tu navegador actual (probablemente Safari o Firefox) no permite auto-guardar directamente en carpetas.\n\nUsa el botón "Cargar archivos" y luego "XML". Para auto-guardado directo en disco usa Chrome o Edge.',
+      {
+        title: 'Auto-guardado en carpeta no disponible',
+        variant: 'warning'
+      }
+    );
     return;
   }
   try {
@@ -1791,7 +2030,10 @@ btnOpenFolder.addEventListener('click', async () => {
     setStatus('Carpeta conectada (auto-guardado activo)');
   } catch (err) {
     if (err.name !== 'AbortError') {
-      alert('No se pudo abrir la carpeta: ' + err.message);
+      await showAlert('No se pudo abrir la carpeta: ' + err.message, {
+        title: 'Error al abrir carpeta',
+        variant: 'danger'
+      });
     }
   }
 });
@@ -2049,7 +2291,7 @@ async function flushAutoSaveEntry(entry) {
     entry.modified = false;
     return true;
   } catch (err) {
-    setStatus(`Error auto-guardando ${entry.name}.xml: ${err.message}`, true);
+    setStatus(`Error auto-guardando ${entry.name}.xml: ${err.message}`, true, true);
     return false;
   }
 }
@@ -2586,15 +2828,22 @@ function updateSearchCountOnly() {
   const { matches, error } = getAllMatches();
   if (error) {
     searchCountEl.textContent = error;
-    searchCountEl.classList.add('error');
+    searchCountEl.className = 'search-count error';
     return matches;
   }
-  searchCountEl.classList.remove('error');
-  if (!searchInput.value || matches.length === 0) {
+  if (!searchInput.value) {
     activeMatchIdx = -1;
     searchCountEl.textContent = '0 resultados';
+    searchCountEl.className = 'search-count';
     return matches;
   }
+  if (matches.length === 0) {
+    activeMatchIdx = -1;
+    searchCountEl.textContent = '0 resultados';
+    searchCountEl.className = 'search-count no-matches';
+    return matches;
+  }
+  searchCountEl.className = 'search-count has-matches';
   if (activeMatchIdx >= matches.length) activeMatchIdx = matches.length - 1;
   if (activeMatchIdx >= 0) {
     searchCountEl.textContent = `${activeMatchIdx + 1} / ${matches.length}`;
@@ -2606,7 +2855,7 @@ function updateSearchCountOnly() {
 
 async function navigateToMatch(matchObj, idx, total, focusEditor = true) {
   activeMatchIdx = idx;
-  searchCountEl.classList.remove('error');
+  searchCountEl.className = 'search-count has-matches';
   searchCountEl.textContent = `${idx + 1} / ${total}`;
 
   if (matchObj.pageKey !== currentPageKey) {
@@ -2664,8 +2913,29 @@ function computeSingleReplacement(matchedText, replaceStr) {
 }
 
 async function replaceCurrentMatch() {
+  if (!searchInput.value) {
+    searchInput.focus();
+    return;
+  }
   const { matches, error } = getAllMatches();
-  if (error || matches.length === 0) return;
+  if (error) {
+    updateSearchCountOnly();
+    await showAlert('La expresión regular introducida no es válida. Revísala antes de reemplazar.', {
+      title: 'Expresión regular no válida',
+      detail: searchInput.value,
+      variant: 'danger'
+    });
+    return;
+  }
+  if (matches.length === 0) {
+    updateSearchCountOnly();
+    await showAlert('No se han encontrado coincidencias para reemplazar en el ámbito seleccionado.', {
+      title: 'Sin coincidencias',
+      detail: searchInput.value,
+      variant: 'warning'
+    });
+    return;
+  }
 
   if (activeMatchIdx < 0 || activeMatchIdx >= matches.length) {
     await findStep(1, true);
@@ -2718,9 +2988,27 @@ async function replaceCurrentMatch() {
 }
 
 async function replaceAllMatches() {
+  if (!searchInput.value) {
+    searchInput.focus();
+    return;
+  }
   const { matches, error } = getAllMatches();
-  if (error || matches.length === 0) {
+  if (error) {
     updateSearchCountOnly();
+    await showAlert('La expresión regular introducida no es válida. Revísala antes de reemplazar.', {
+      title: 'Expresión regular no válida',
+      detail: searchInput.value,
+      variant: 'danger'
+    });
+    return;
+  }
+  if (matches.length === 0) {
+    updateSearchCountOnly();
+    await showAlert('No se han encontrado coincidencias para reemplazar en el ámbito seleccionado.', {
+      title: 'Sin coincidencias',
+      detail: searchInput.value,
+      variant: 'warning'
+    });
     return;
   }
 
@@ -2729,9 +3017,16 @@ async function replaceAllMatches() {
     ? `el folio actual (${currentPageKey})`
     : `${affectedPages.size} folio(s)`;
 
-  const ok = confirm(
-    `¿Reemplazar ${matches.length} coincidencia(s) en ${scopeLabel}?\n\n` +
-    `Los cambios se aplicarán directamente a los datos XML.`
+  const ok = await showConfirm(
+    `¿Reemplazar ${matches.length} coincidencia(s) en ${scopeLabel}?\n\nLos cambios se aplicarán directamente a los datos PAGE-XML.`,
+    {
+      title: 'Confirmar reemplazo masivo',
+      detail: `${searchInput.value}  →  ${replaceInput.value || '(vacío)'}`,
+      variant: 'warning',
+      confirmText: 'Reemplazar todo',
+      cancelText: 'Cancelar',
+      confirmBtnClass: 'primary'
+    }
   );
   if (!ok) return;
 
@@ -2983,6 +3278,7 @@ function moveCursorByWord(el, direction, extendSelection) {
 // - Ctrl/Cmd + ← / → avanza o retrocede palabra a palabra (con Shift selecciona palabras)
 // - ↑ / ↓ sube o baja de línea desde cualquier punto del texto
 lineInput.addEventListener('keydown', (e) => {
+  if (isAnyModalOpen()) return;
   if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
     e.preventDefault();
     e.stopPropagation();
@@ -3002,6 +3298,13 @@ lineInput.addEventListener('keydown', (e) => {
 
 // Atajos globales para Mac y Windows
 window.addEventListener('keydown', (e) => {
+  if (messageModal.classList.contains('open')) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeMessageModal(false);
+    }
+    return;
+  }
   if (aboutModal.classList.contains('open')) {
     if (e.key === 'Escape') {
       e.preventDefault();
